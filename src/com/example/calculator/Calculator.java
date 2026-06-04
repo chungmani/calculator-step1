@@ -14,7 +14,7 @@ public class Calculator {
         // num1, num2, 사칙연산 입력받기
         System.out.print("첫번째 숫자를 입력하세요: ");
         num1 = sc.nextInt();
-        sc.nextLine();
+        sc.nextLine(); // 빈값입력 방지
 
         System.out.print("사칙연산 기호를 입력하세요(+, -, *, /): ");
         String cal = sc.nextLine();
@@ -22,5 +22,34 @@ public class Calculator {
         System.out.print("두번째 숫자를 입력하세요: ");
         num2 = sc.nextInt();
 
+        // 연산 후 결과 출력하기
+        switch (cal) {
+            case "+" :
+                int plus = num1 + num2;
+                System.out.println("결과: " + plus);
+                break;
+
+            case "-":
+                int minus = num1 - num2;
+                System.out.println("결과: " + minus);
+                break;
+
+            case "*":
+                int multiply = num1 * num2;
+                System.out.println("결과: " + multiply);
+                break;
+
+            case "/":
+                if (num2 == 0){
+                    System.out.println("나눗셈에서는 분모에 0이 올 수 없습니다.");
+                    break;
+                } else {
+                    int divide = num1 / num2;
+                    System.out.println("결과: " + divide);
+                    break;
+                }
+            default:
+                System.out.println("정확한 사칙연산을 입력해주세요 (+, -, *, /)");
+        }
     }
 }
